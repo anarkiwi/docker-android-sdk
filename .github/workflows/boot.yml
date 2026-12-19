@@ -6,7 +6,7 @@ name: boot
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 4 * * 1'
+    - cron: '1 4 * * 1'
 permissions:
   contents: read
 jobs:
