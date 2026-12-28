@@ -32,3 +32,13 @@ jobs:
           docker run --rm -e ANDROID_SDK_SYNC=0 -e HOME=/tmp \
             --user 1234:1234 android-sdk:test \
             sdkmanager --sdk_root=/tmp/sdk --version
+
+  ci:
+    if: always()
+    needs: [lint, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
